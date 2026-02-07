@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projectile Range Table Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Projectile Range Table Generator</h1>
+            <p class="help-text">Generate a range table for projectile motion. Configure gravity, velocity range, angle range, and optionally set a target distance to highlight hits.</p>
+        </header>
+
+        <section class="controls">
+            <div class="preset-section">
+                <label for="presetSelect">Presets:</label>
+                <select id="presetSelect">
+                    <option value="">-- Select a Preset --</option>
+                    <option value="default">Default</option>
+                    <option value="fineAngles">Fine Angles</option>
+                    <option value="highVelocity">High Velocity</option>
+                </select>
+            </div>
+
+            <div class="inputs-grid">
+                <div class="input-group">
+                    <label for="g">Gravity (m/s²):</label>
+                    <input type="number" id="g" value="9.81" step="0.01" min="0.01">
+                </div>
+
+                <div class="input-group">
+                    <label for="v_min">Min Velocity (m/s):</label>
+                    <input type="number" id="v_min" value="1" step="0.1">
+                </div>
+
+                <div class="input-group">
+                    <label for="v_max">Max Velocity (m/s):</label>
+                    <input type="number" id="v_max" value="20" step="0.1">
+                </div>
+
+                <div class="input-group">
+                    <label for="delta_v">Velocity Step (m/s):</label>
+                    <input type="number" id="delta_v" value="1" step="0.1" min="0.01">
+                </div>
+
+                <div class="input-group">
+                    <label for="angle_min">Min Angle (degrees):</label>
+                    <input type="number" id="angle_min" value="0" step="0.1">
+                </div>
+
+                <div class="input-group">
+                    <label for="angle_max">Max Angle (degrees):</label>
+                    <input type="number" id="angle_max" value="45" step="0.1">
+                </div>
+
+                <div class="input-group">
+                    <label for="delta_angle">Angle Step (degrees):</label>
+                    <input type="number" id="delta_angle" value="1" step="0.1" min="0.01">
+                </div>
+
+                <div class="input-group target-distance-group">
+                    <label for="target_distance">Target Distance (meters):</label>
+                    <input type="number" id="target_distance" placeholder="Optional" step="0.1">
+                </div>
+
+                <div class="input-group">
+                    <label for="distance_deviation">Distance Deviation (meters):</label>
+                    <input type="number" id="distance_deviation" value="0.1" step="0.01" min="0">
+                </div>
+            </div>
+
+            <button id="generateBtn" class="generate-btn">Generate Table</button>
+        </section>
+
+        <div id="errorLine" class="error-line"></div>
+        <div id="summaryLine" class="summary-line"></div>
+
+        <section id="hitPairsSection" class="hit-pairs-section" hidden>
+            <div class="hit-pairs-title">Hit velocity/angle pairs</div>
+            <textarea id="hitPairsOutput" class="hit-pairs-output" readonly></textarea>
+        </section>
+
+        <section class="table-section">
+            <div id="tableContainer" class="table-container">
+                <table id="rangeTable"></table>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
